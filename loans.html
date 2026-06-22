@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Loan Application</title>
+
+<link rel="stylesheet" href="css/loan.css">
+<style>body{
+font-family:Segoe UI;
+background:#f4f7fc;
+margin:0;
+padding:20px;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+}
+
+h1{
+color:#0047AB;
+text-align:center;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h3{
+color:#0047AB;
+margin-top:20px;
+}
+
+label{
+display:block;
+margin-top:10px;
+font-weight:bold;
+}
+
+input,select,textarea{
+width:100%;
+padding:10px;
+margin-top:5px;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+margin-top:20px;
+width:100%;
+padding:15px;
+background:#0047AB;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#002f70;
+}
+
+hr{
+margin:20px 0;
+}</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Loan Application Form</h1>
+
+<div class="card">
+
+<form id="loanForm">
+
+<h3>Personal Details</h3>
+
+<label>Full Name</label>
+<input type="text" required>
+
+<label>National ID</label>
+<input type="text" required>
+
+<label>Phone Number</label>
+<input type="text" required>
+
+<hr>
+
+<h3>Employment Information</h3>
+
+<label>Employment Status</label>
+<select id="employment">
+<option>Employed</option>
+<option>Self Employed</option>
+<option>Unemployed</option>
+</select>
+
+<label>Monthly Income (KES)</label>
+<input type="number" id="income" required>
+
+<label>Employer Name</label>
+<input type="text">
+
+<hr>
+
+<h3>Loan Details</h3>
+
+<label>Loan Type</label>
+<select id="loanType">
+<option>Personal Loan</option>
+<option>Business Loan</option>
+<option>Education Loan</option>
+<option>Emergency Loan</option>
+</select>
+
+<label>Loan Amount</label>
+<input type="number" id="amount" required>
+
+<label>Repayment Period (Months)</label>
+<input type="number" id="months" required>
+
+<label>Purpose</label>
+<textarea></textarea>
+
+<hr>
+
+<h3>Guarantor Details</h3>
+
+<label>Guarantor Name</label>
+<input type="text">
+
+<label>Guarantor Phone</label>
+<input type="text">
+
+<label>Guarantor ID</label>
+<input type="text">
+
+<hr>
+
+<button type="submit">Submit Loan Application</button>
+
+</form>
+
+</div>
+
+</div>
+
+<script >document.getElementById("loanForm")
+.addEventListener("submit", function(e){
+
+e.preventDefault();
+
+const amount =
+parseFloat(document.getElementById("amount").value);
+
+const months =
+parseInt(document.getElementById("months").value);
+
+// Interest Rate (Fixed)
+const interestRate = 0.12;
+
+// Total Repayment
+const totalInterest = amount * interestRate;
+
+const totalRepayment = amount + totalInterest;
+
+// Monthly installment
+const monthly = totalRepayment / months;
+
+alert(
+"Loan Submitted!\n\n" +
+"Total Repayment: KES " + totalRepayment +
+"\nMonthly Installment: KES " + monthly.toFixed(2)
+);
+
+// Save simulation
+console.log({
+amount,
+months,
+totalRepayment,
+monthly
+});
+
+});</script>
+
+</body>
+</html>

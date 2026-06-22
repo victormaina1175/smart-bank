@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Money Transfer</title>
+
+<link rel="stylesheet"
+href="css/transfer.css">
+<style>*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#f4f7fc;
+}
+
+.transfer-container{
+display:flex;
+min-height:100vh;
+}
+
+.sidebar{
+
+width:220px;
+
+background:#00337f;
+
+color:white;
+
+padding:20px;
+}
+
+.sidebar h2{
+margin-bottom:20px;
+}
+
+.sidebar ul{
+list-style:none;
+}
+
+.sidebar li{
+margin:15px 0;
+}
+
+.sidebar a{
+color:white;
+text-decoration:none;
+}
+
+.main{
+flex:1;
+padding:30px;
+}
+
+h1{
+color:#0047AB;
+}
+
+.warning{
+background:#fff3cd;
+padding:10px;
+margin:15px 0;
+border-left:5px solid #ffcc00;
+}
+
+.card{
+background:white;
+padding:20px;
+margin-bottom:20px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+label{
+display:block;
+margin-top:10px;
+font-weight:bold;
+}
+
+input,select,textarea{
+width:100%;
+padding:10px;
+margin-top:5px;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+margin-top:15px;
+padding:12px;
+background:#0047AB;
+color:white;
+border:none;
+cursor:pointer;
+border-radius:5px;
+}
+
+button:hover{
+background:#002f70;
+}
+
+.otp-card,
+.receipt{
+display:none;
+}</style>
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="transfer-container">
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<h2>SMART BANK</h2>
+
+<ul>
+
+<li><a href="dashboard.html">Dashboard</a></li>
+
+<li><a href="transfer.html">Transfer Money</a></li>
+
+<li><a href="loan-application.html">Loans</a></li>
+
+<li><a href="transactions.html">Transactions</a></li>
+
+<li><a href="settings.html">Settings</a></li>
+
+</ul>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+<h1>Money Transfer</h1>
+
+<p class="warning">
+⚠ Ensure recipient details are correct before sending money
+</p>
+
+<div class="card">
+
+<form id="transferForm">
+
+<label>Sender Account</label>
+
+<input type="text"
+value="1002345678"
+readonly>
+
+<label>Beneficiary</label>
+
+<select id="beneficiary">
+
+<option>-- Select Beneficiary --</option>
+
+<option>John Kamau - 1023456789</option>
+
+<option>Mary Wanjiku - 1098765432</option>
+
+</select>
+
+<label>OR Enter Account Number</label>
+
+<input type="text"
+id="accountNumber">
+
+<label>Bank Name</label>
+
+<input type="text"
+value="Smart Bank"
+readonly>
+
+<label>Amount (KES)</label>
+
+<input type="number"
+id="amount">
+
+<label>Description</label>
+
+<textarea id="description"></textarea>
+
+<button type="submit">
+Send Money
+</button>
+
+</form>
+
+</div>
+
+<!-- OTP SECTION -->
+
+<div class="card otp-card"
+id="otpBox">
+
+<h3>OTP Verification</h3>
+
+<p>Enter the OTP sent to your phone</p>
+
+<input type="text"
+id="otpInput">
+
+<button id="verifyOtp">
+Verify OTP
+</button>
+
+</div>
+
+<!-- RECEIPT -->
+
+<div class="card receipt"
+id="receiptBox">
+
+<h3>Transaction Successful</h3>
+
+<p id="refNo"></p>
+
+<p id="receiptDetails"></p>
+
+<button onclick="downloadReceipt()">
+Download Receipt
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script >const form =
+document.getElementById("transferForm");
+
+const otpBox =
+document.getElementById("otpBox");
+
+const receiptBox =
+document.getElementById("receiptBox");
+
+let generatedOTP;
+let referenceNumber;
+
+form.addEventListener("submit", function(e){
+
+e.preventDefault();
+
+// Generate OTP
+generatedOTP = Math.floor(100000 + Math.random() * 900000);
+
+alert("OTP Sent: " + generatedOTP);
+
+otpBox.style.display = "block";
+
+});
+
+// OTP Verification
+
+document.getElementById("verifyOtp")
+.addEventListener("click", function(){
+
+const enteredOtp =
+document.getElementById("otpInput").value;
+
+if(enteredOtp == generatedOTP){
+
+otpBox.style.display = "none";
+
+receiptBox.style.display = "block";
+
+// Generate Reference Number
+referenceNumber =
+"SB" + Date.now();
+
+document.getElementById("refNo").innerText =
+"Reference: " + referenceNumber;
+
+document.getElementById("receiptDetails").innerText =
+"Transaction completed successfully.";
+
+alert("Transfer Successful");
+
+}else{
+
+alert("Invalid OTP");
+
+}
+
+});
+
+// Receipt Download
+
+function downloadReceipt(){
+
+const data =
+"SMART BANK RECEIPT\n\nReference: "
++ referenceNumber;
+
+const blob =
+new Blob([data],
+{ type: "text/plain" });
+
+const link =
+document.createElement("a");
+
+link.href =
+URL.createObjectURL(blob);
+
+link.download =
+"receipt.txt";
+
+link.click();
+
+}</script>
+
+</body>
+</html>

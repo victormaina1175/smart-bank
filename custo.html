@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#f4f7fc;
+}
+
+.dashboard-container{
+display:flex;
+min-height:100vh;
+}
+
+.sidebar{
+
+width:260px;
+
+background:#00337f;
+
+color:white;
+
+padding:20px;
+}
+
+.logo{
+text-align:center;
+margin-bottom:40px;
+}
+
+.logo i{
+font-size:40px;
+}
+
+.sidebar ul{
+list-style:none;
+}
+
+.sidebar li{
+margin:15px 0;
+}
+
+.sidebar a{
+color:white;
+text-decoration:none;
+display:block;
+padding:12px;
+border-radius:6px;
+}
+
+.sidebar a:hover{
+background:#0047AB;
+}
+
+.main-content{
+flex:1;
+padding:25px;
+}
+
+.topbar{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+margin-bottom:30px;
+}
+
+.badge{
+
+background:red;
+
+color:white;
+
+padding:4px 8px;
+
+border-radius:50%;
+}
+
+.cards{
+
+display:grid;
+
+grid-template-columns:
+repeat(4,1fr);
+
+gap:20px;
+
+margin-bottom:30px;
+}
+
+.card{
+
+background:white;
+
+padding:25px;
+
+border-radius:12px;
+
+box-shadow:
+0 0 10px rgba(0,0,0,.08);
+
+text-align:center;
+}
+
+.card h1{
+color:#0047AB;
+}
+
+.section{
+
+background:white;
+
+padding:25px;
+
+margin-bottom:25px;
+
+border-radius:12px;
+
+box-shadow:
+0 0 10px rgba(0,0,0,.08);
+}
+
+.actions{
+
+display:flex;
+
+gap:15px;
+
+margin-top:15px;
+}
+
+.actions button{
+
+padding:12px 20px;
+
+border:none;
+
+background:#0047AB;
+
+color:white;
+
+border-radius:6px;
+
+cursor:pointer;
+}
+
+.actions button:hover{
+background:#002f70;
+}
+
+table{
+
+width:100%;
+
+border-collapse:collapse;
+
+margin-top:20px;
+}
+
+table th,
+table td{
+
+padding:12px;
+
+border:1px solid #ddd;
+
+text-align:left;
+}
+
+table th{
+background:#0047AB;
+color:white;
+}
+
+.loan-box p{
+margin:10px 0;
+}
+
+.notifications li{
+margin:10px 0;
+}</style>
+</head>
+<body>
+    <table border="1">
+
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Email</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+
+<tr>
+<td>1001</td>
+<td>Victor Maina</td>
+<td>victor@gmail.com</td>
+<td>Active</td>
+<td>
+<button onclick="suspendUser(1001)">Suspend</button>
+<button onclick="activateUser(1001)">Activate</button>
+</td>
+</tr>
+<div class="card">
+
+<h2>Loan Application Review</h2>
+
+<p>Customer: Victor Maina</p>
+<p>Amount: KES 120,000</p>
+<p>Status: Pending</p>
+
+<button onclick="approveLoan(1)">Approve</button>
+<button onclick="rejectLoan(1)">Reject</button>
+
+</div>
+</table>
+</body>
+</html>
